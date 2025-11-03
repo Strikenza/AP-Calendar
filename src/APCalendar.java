@@ -21,7 +21,7 @@ public class APCalendar {
         return tally;
     }
 
-    public static int firstDayOfYear(int year) {
+    private static int firstDayOfYear(int year) {
         // we start in year 2000, when it started on a saturday
         int day = 6;
         int add = 0;
@@ -69,6 +69,12 @@ public class APCalendar {
 
 
     public static int dayOfWeek(int month, int day, int year) {
-        return (firstDayOfYear(year) + dayOfYear(month, day, year)) % 6;
+        int shift = (dayOfYear(month, day, year) % 7) - 1;
+        int DayWeek = firstDayOfYear(year);
+        for (int i = 1; i <= shift; i++) {
+            DayWeek++;
+            if (DayWeek == 7) DayWeek = 0;
+        }
+        return DayWeek;
     }
     }
